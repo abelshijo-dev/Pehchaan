@@ -1,0 +1,8 @@
+Put your test photos in this folder:
+
+  one_face.jpg   - clear photo of one person
+  group.jpg      - photo with 3+ people
+  no_face.jpg    - landscape / object, no face
+  person_a1.jpg  - person A, photo 1   (optional, for the same-person test)
+  person_a2.jpg  - person A, photo 2   (different photo of the same person)
+  person_b.jpg   - a different person  (optional)

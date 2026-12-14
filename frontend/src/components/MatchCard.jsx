@@ -1,0 +1,35 @@
+import { verdict } from "../api/client";
+
+export default function MatchCard({ match, rank, decision, onDecide }) {
+  const v = verdict(match.similarity);
+  const pct = Math.max(0, Math.min(100, Math.round(match.similarity * 100)));
+  return (
+    <article className={`match ${v.key} ${decision || ""}`}>
+      <div className="match-photo">
+        {match.photo_url ? <img src={match.photo_url} alt={match.name} /> : <span>No photo</span>}
+      </div>
+      <div className="match-body">
+        <h3>{rank}. {match.name}</h3>
+        <p className="meta">Age {match.age}, last seen {match.last_seen}</p>
+        <div className="score" aria-label={`Similarity ${pct} percent`}>
+          <div className="bar"><div style={{ width: `${pct}%` }} /></div>
+          <strong>{match.similarity.toFixed(2)}</strong>
+        </div>
+        <span className={`badge ${v.key}`}>{v.label}</span>
+        <div className="actions">
+          {decision ? (
+            <>
+              <span className="decided">{decision === "confirmed" ? "Confirmed by reviewer" : "Rejected by reviewer"}</span>
+              <button className="link" onClick={() => onDecide(null)}>Undo</button>
+            </>
+          ) : (
+            <>
+              <button className="btn" onClick={() => onDecide("confirmed")}>Confirm match</button>
+              <button className="btn ghost" onClick={() => onDecide("rejected")}>Reject</button>
+            </>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}

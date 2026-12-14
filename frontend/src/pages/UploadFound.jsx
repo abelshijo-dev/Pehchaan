@@ -52,6 +52,7 @@ export default function UploadFound() {
               ))}
             </>
           )}
+          {result.disclaimer && <p className="lead">{result.disclaimer}</p>}
         </div>
       )}
     </section>

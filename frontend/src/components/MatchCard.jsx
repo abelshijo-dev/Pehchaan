@@ -10,7 +10,11 @@ export default function MatchCard({ match, rank, decision, onDecide }) {
       </div>
       <div className="match-body">
         <h3>{rank}. {match.name}</h3>
-        <p className="meta">Age {match.age}, last seen {match.last_seen}</p>
+        <p className="meta">
+          {match.age != null ? `Age ${match.age}` : "Age unknown"}
+          {match.last_seen ? `, last seen ${match.last_seen}` : ""}
+          {match.contact ? `. Contact: ${match.contact}` : ""}
+        </p>
         <div className="score" aria-label={`Similarity ${pct} percent`}>
           <div className="bar"><div style={{ width: `${pct}%` }} /></div>
           <strong>{match.similarity.toFixed(2)}</strong>

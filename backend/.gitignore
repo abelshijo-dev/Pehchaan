@@ -1,0 +1,20 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Data: never commit (biometric embeddings + personal details)
+*.db
+*.sqlite3
+demo_photos/
+uploads/
+
+# Frontend
+node_modules/
+build/
+dist/
+
+# Misc
+.env
+.vscode/
+.DS_Store

@@ -72,3 +72,22 @@ JPG/PNG, any size, colour or grayscale.
 ## Tuning
 Quality thresholds are in `QUALITY_CONFIG` at the top of `face_engine.py`.
 Similarity guide for buffalo_l: roughly > 0.40 same person, < 0.25 different. Always have a human verify matches.
+## Backend (FastAPI)
+cd backend
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+
+Swagger docs: http://127.0.0.1:8000/docs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /health | status + config |
+| POST | /register | form: name*, age, gender, last_known_location, contact_info, description, photo |
+| GET | /persons | list records (no embeddings) |
+| GET | /persons/{id} | one record |
+| POST | /match | form: photo -> Top 3 candidates |
+
+Similarity scores are NOT proof of identity. All results require human verification.
+Demo/consented data only. MATCH_THRESHOLD (env var, default 0.40) is a demo value.

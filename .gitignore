@@ -1,0 +1,12 @@
+(
+echo venv/
+echo __pycache__/
+echo *.pyc
+echo *.db
+echo *.sqlite3
+echo node_modules/
+echo build/
+echo dist/
+echo .env
+echo .vscode/
+) > .gitignore

@@ -76,7 +76,7 @@ export async function searchFound(photo) {
         contact: m.contact_info,
         description: m.description,
         similarity: Number(m.similarity_score ?? 0),
-        photo_url: null,
+        photo_url: `${BASE}/persons/${m.person_id}/photo`,
       })),
     };
   } catch (e) {

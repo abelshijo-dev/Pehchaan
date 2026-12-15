@@ -7,6 +7,7 @@ from typing import Optional
 import numpy as np
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
 import database as db
 from matching import EMBEDDING_DIM, to_vector, top_matches
@@ -19,6 +20,7 @@ DISCLAIMER = "Similarity scores are NOT proof of identity. All candidates requir
 # ---------- Member 1 integration ----------
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+PHOTO_DIR = pathlib.Path(__file__).resolve().parent / "photos"
 sys.path.append(str(ROOT))
 try:
     from face_engine import initialize_face_engine, process_image
@@ -133,6 +135,13 @@ async def register(
         pid = db.insert_person(name, age, gender, last_known_location, contact_info, description, vec)
     except Exception as e:
         raise HTTPException(500, f"Database error: {e}")
+
+    # Save the uploaded photo so the reviewer can see it next to match results
+    if photo is not None:
+        await photo.seek(0)
+        PHOTO_DIR.mkdir(exist_ok=True)
+        (PHOTO_DIR / f"{pid}.jpg").write_bytes(await photo.read())
+
     return {"status": "success", "person_id": pid, "message": "Registered (demo/consented data only)."}
 
 
@@ -147,6 +156,14 @@ def person(person_id: int):
     if not p:
         raise HTTPException(404, f"Person {person_id} not found.")
     return {"status": "success", "person": p}
+
+
+@app.get("/persons/{person_id}/photo")
+def person_photo(person_id: int):
+    path = PHOTO_DIR / f"{person_id}.jpg"
+    if not path.exists():
+        raise HTTPException(404, "No photo stored for this person.")
+    return FileResponse(path)
 
 
 @app.post("/match")

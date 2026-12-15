@@ -1,12 +1,16 @@
+import { useState } from "react";
 import { verdict } from "../api/client";
 
 export default function MatchCard({ match, rank, decision, onDecide }) {
+  const [broken, setBroken] = useState(false);
   const v = verdict(match.similarity);
   const pct = Math.max(0, Math.min(100, Math.round(match.similarity * 100)));
   return (
     <article className={`match ${v.key} ${decision || ""}`}>
       <div className="match-photo">
-        {match.photo_url ? <img src={match.photo_url} alt={match.name} /> : <span>No photo</span>}
+        {match.photo_url && !broken
+          ? <img src={match.photo_url} alt={match.name} onError={() => setBroken(true)} />
+          : <span>No photo</span>}
       </div>
       <div className="match-body">
         <h3>{rank}. {match.name}</h3>

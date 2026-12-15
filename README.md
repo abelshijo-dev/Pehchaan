@@ -1,4 +1,4 @@
-# Face Recognition Engine (Member 1)
+# Face Recognition Engine
 
 Detects faces, checks photo quality, aligns faces and produces ArcFace embeddings.
 Model: InsightFace `buffalo_l` (SCRFD detector + ArcFace ResNet50). CPU only.
@@ -19,7 +19,7 @@ python main.py compare test_images/person_a1.jpg test_images/person_a2.jpg
 ```
 Annotated images and aligned face crops are saved in `output/`.
 
-## Integration (for Member 2)
+## Integration 
 Copy `face_engine.py` into the backend folder (it only needs `insightface`, `onnxruntime`, `opencv-python`, `numpy`).
 
 ```python
